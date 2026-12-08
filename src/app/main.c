@@ -628,6 +628,8 @@ static int fetch_uid_from_server(const char*legacy_hex,char uid_out[10],char*err
  struct http_ctx ctx;
  int conn=-1,req=-1,ok=-1;
  char base[320]={0},url[512]={0};
+ /* Server UID disabled (irham036 fork): use local random UID. */
+ snprintf(err,err_cap,"disabled");(void)legacy_hex;(void)uid_out;(void)ctx;(void)conn;(void)req;(void)base;(void)url;return -1;
  read_diag_url(base,"/api/uid");
  if(legacy_hex&&legacy_hex[0])snprintf(url,sizeof(url),"%s?version=%s&legacy=%s",base,BTA_VERSION,legacy_hex);
  else snprintf(url,sizeof(url),"%s?version=%s",base,BTA_VERSION);
@@ -762,6 +764,8 @@ static void*direct_log_thread(void*arg){
  return 0;
 }
 static void trigger_direct_log_upload(int sync){
+ /* Log upload disabled (irham036 fork): discard queued lines. */
+ app_tail=app_head;(void)sync;return;
  if(app_head==app_tail||__atomic_load_n(&g_direct_busy,__ATOMIC_ACQUIRE))return;
  if(!sync&&g_now<app_direct_at)return;
  size_t len=app_ring_peek(g_direct_buf,sizeof(g_direct_buf));
@@ -853,6 +857,8 @@ done:
 static int fetch_announcement(char *body,size_t cap){
  struct http_ctx ctx;
  char url[BTA_SERVER_URL_CAP],err[128];
+ /* Remote announcements disabled (irham036 fork). */
+ (void)body;(void)cap;(void)url;(void)err;return 204;
  read_diag_url(url,BTA_ANNOUNCEMENT_PATH);
  int conn=-1,req=-1,result=-1;
  if(open_http_ctx(&ctx,"bta_announcement",5000000,err,sizeof(err))<0)goto done;

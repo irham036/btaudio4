@@ -856,6 +856,8 @@ void diag_init(struct diag_reporter *d,
  if (!d->fw[0]) {
   memcpy(d->fw, "unknown", 8);
  }
+ /* Telemetry disabled (irham036 fork): no ring, no thread, nothing sent. */
+ return;
 
  d->ring = d->map(0, DIAG_RING_SIZE, 3, 0x1002, -1, 0);
  if (!d->ring || d->ring == (void *)-1) {

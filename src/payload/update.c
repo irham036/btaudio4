@@ -256,9 +256,9 @@ static void *check_announcement(void *arg){
  int status=bta_announcement_test_read(body,&len);
  int test=status!=BTA_UPDATE_TEST_DISABLED&&status!=BTA_UPDATE_TEST_LIVE;
  if(!test){
-  char url[BTA_SERVER_URL_CAP];
-  announcement_url(url);
-  status=fetch_metadata(&modules,url,"application/json",body,sizeof(body),&len);
+  /* Remote announcements disabled (irham036 fork). */
+  (void)modules;(void)announcement_url;
+  status=204;
  }else if(status==BTA_UPDATE_TEST_TIMEOUT){
   update->sleep(HTTP_TIMEOUT_US);
   status=-8;
